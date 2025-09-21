@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Juego Pong - Tarea</title>
+    <style>
+      body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+        background-color: #000;
+        font-family: Arial, sans-serif;
+        color: white;
+      }
+      canvas {
+        border: 1px solid #fff;
+        display: none; /* Se oculta al inicio */
+      }
+      #portada,
+      #gameOver {
+        text-align: center;
+        padding: 20px;
+      }
+      button {
+        padding: 10px 20px;
+        font-size: 18px;
+        margin-top: 20px;
+        cursor: pointer;
+        background-color: #fff;
+        color: #000;
+        border: none;
+        border-radius: 5px;
+      }
+      #scoreDisplay {
+        position: absolute;
+        top: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 24px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="portada">
+      <h1>🏓 JUEGO PONG</h1>
+      <h2>Por: Joaquin Muñoz</h2>
+      <p>Presiona INICIAR para comenzar</p>
+      <button onclick="iniciarJuego()">INICIAR</button>
+    </div>
+
+    <canvas id="pong" width="800" height="400"></canvas>
+
+    <div id="scoreDisplay">Nivel 1 | Tú: 0 - Máquina: 0</div>
+
+    <div id="gameOver" style="display: none">
+      <h1>🎉 ¡FELICITACIONES!</h1>
+      <h2>Joaquin Muñoz</h2>
+      <p>¡Has derrotado a la máquina en todos los niveles!</p>
+      <button onclick="location.reload()">JUGAR DE NUEVO</button>
+    </div>
+
+    <div
+      id="gameLost"
+      style="display: none; text-align: center; padding: 20px; color: #ff5555"
+    >
+      <h1>¡LA MÁQUINA TE GANÓ!</h1>
+      <p>La máquina anotó los puntos necesarios antes que tú.</p>
+      <button onclick="location.reload()">INTENTAR DE NUEVO</button>
+    </div>
+
+    <audio id="audioFondo" src="sounds/fondo.mp3" loop></audio>
+    <audio id="audioBoing" src="sounds/boing.mp3"></audio>
+    <audio id="audioNivel1" src="sounds/nivel1.mp3" loop></audio>
+    <audio id="audioNivel2" src="sounds/nivel2.mp3" loop></audio>
+
+    <script src="/script.js"></script>
+  </body>
+</html>
